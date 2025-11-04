@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Sehat - Konseling Gizi & Kesehatan Reproduksi Remaja</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .tab-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #f093fb;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .organ-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .organ-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .organ-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .organ-icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .tips-list {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .tips-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tips-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.1em;
+        }
+
+        .tips-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            border-left: 5px solid #f5576c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #434343 0%, #000000 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .team-info {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌟 Chatbot Sehat 🌟</h1>
+            <p>Inovasi Konseling Gizi dan Kesehatan Reproduksi untuk Remaja Sekolah</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Politeknik Yakpermas Banyumas | Kelompok 2</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('beranda')">🏠 Beranda</button>
+            <button class="tab-btn" onclick="showTab('reproduksi')">💗 Kesehatan Reproduksi</button>
+            <button class="tab-btn" onclick="showTab('gizi')">🍎 Gizi Seimbang</button>
+            <button class="tab-btn" onclick="showTab('tentang')">👥 Tentang Kami</button>
+        </div>
+
+        <!-- BERANDA -->
+        <div id="beranda" class="content-section active">
+            <h2>Selamat Datang di Chatbot Sehat! 🎉</h2>
+            
+            <div class="info-card">
+                <h3>🎯 Apa itu Chatbot Sehat?</h3>
+                <p>Chatbot Sehat adalah program inovatif yang dirancang khusus untuk memberikan edukasi kesehatan reproduksi dan gizi kepada remaja sekolah melalui konseling interaktif dan menyenangkan.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎓 Tujuan Program</h3>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>Meningkatkan pengetahuan remaja tentang kesehatan reproduksi</li>
+                    <li>Memberikan pemahaman tentang gizi seimbang</li>
+                    <li>Mencegah perilaku berisiko sejak dini</li>
+                    <li>Membangun budaya hidup sehat di kalangan remaja</li>
+                </ul>
+            </div>
+
+            <div class="organ-grid">
+                <div class="organ-card">
+                    <div class="organ-icon">💪</div>
+                    <h3>Edukasi Interaktif</h3>
+                    <p>Materi pembelajaran yang dikemas dengan cara menarik dan mudah dipahami oleh remaja</p>
+                </div>
+                <div class="organ-card">
+                    <div class="organ-icon">🤝</div>
+                    <h3>Konseling Personal</h3>
+                    <p>Layanan konseling yang ramah dan terpercaya untuk menjawab pertanyaan seputar kesehatan</p>
+                </div>
+                <div class="organ-card">
+                    <div class="organ-icon">📱</div>
+                    <h3>Akses Mudah</h3>
+                    <p>Informasi kesehatan yang dapat diakses kapan saja dan di mana saja</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScw2J9qw2WNhENL4PfLLC6j2EzcInka8DIBsOCirhbK4w6qcQ/viewform?usp=header" target="_blank" class="cta-button">📝 Isi Kuesioner Evaluasi</a>
+            </div>
+        </div>
+
+        <!-- KESEHATAN REPRODUKSI -->
+        <div id="reproduksi" class="content-section">
+            <h2>💗 Kesehatan Reproduksi Remaja</h2>
+            
+            <div class="info-card">
+                <h3>📚 Pengertian</h3>
+                <p>Kesehatan reproduksi adalah kondisi kesejahteraan fisik, mental, dan sosial yang menyeluruh dalam segala aspek yang terkait dengan sistem reproduksi, fungsi, dan prosesnya.</p>
+            </div>
+
+            <h3>👧 Organ Reproduksi Perempuan</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Organ</th>
+                        <th>Fungsi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Vagina</strong></td>
+                        <td>Saluran keluarnya darah menstruasi dan tempat keluarnya bayi saat persalinan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rahim (Uterus)</strong></td>
+                        <td>Tempat janin berkembang dan mendapat nutrisi selama kehamilan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ovarium</strong></td>
+                        <td>Menghasilkan sel telur dan hormon estrogen & progesteron</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tuba Fallopi</strong></td>
+                        <td>Jalur perjalanan sel telur dan tempat pembuahan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Serviks</strong></td>
+                        <td>Penghubung rahim dan vagina, menghasilkan lendir pelindung</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>👦 Organ Reproduksi Laki-laki</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Organ</th>
+                        <th>Fungsi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Testis</strong></td>
+                        <td>Memproduksi sperma dan hormon testosteron</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Penis</strong></td>
+                        <td>Organ untuk hubungan seksual dan mengeluarkan sperma/urine</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vas Deferens</strong></td>
+                        <td>Saluran pembawa sperma dari testis ke prostat</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prostat</strong></td>
+                        <td>Menghasilkan cairan semen (air mani)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Skrotum</strong></td>
+                        <td>Kantung pelindung testis dan pengatur suhu</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tips-list">
+                <h3>🧼 Cara Merawat Organ Reproduksi</h3>
+                <ul>
+                    <li>Bersihkan alat kelamin setiap buang air dan saat mandi</li>
+                    <li>Cuci tangan sebelum dan sesudah membersihkan alat kelamin</li>
+                    <li>Basuh dengan air dari depan ke belakang</li>
+                    <li>Keringkan dengan baik sebelum menggunakan celana</li>
+                    <li>Gunakan pakaian dalam dari bahan katun yang menyerap keringat</li>
+                    <li>Hindari celana ketat yang menghambat sirkulasi</li>
+                    <li>Ganti pakaian dalam minimal 2 kali sehari</li>
+                    <li>Tidak menahan buang air kecil</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🩸 Khusus Perempuan: Manajemen Menstruasi</h3>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li><strong>Menstruasi</strong> adalah luruhnya dinding rahim yang terjadi setiap 21-35 hari</li>
+                    <li>Ganti pembalut setiap 4-5 jam sekali</li>
+                    <li>Tidak perlu menggunakan pantyliner setiap hari di luar masa menstruasi</li>
+                    <li>Buang pembalut dengan benar: lipat, bungkus, lalu masukkan ke tempat sampah</li>
+                    <li>Tetap tenang jika terjadi kebocoran, tutupi dengan tas atau jaket</li>
+                    <li>Selalu bawa pembalut cadangan saat ke sekolah</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h3>💭 Khusus Laki-laki: Mimpi Basah</h3>
+                <p><strong>Mimpi basah</strong> adalah keluarnya sperma saat tidur, merupakan proses alami berejakulasi.</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>Mimpi basah adalah hal yang NORMAL dan wajar</li>
+                    <li>TIDAK harus dialami semua remaja laki-laki</li>
+                    <li>Jika tidak pernah mengalami bukan berarti ada masalah</li>
+                    <li>Akan berkurang seiring bertambahnya usia</li>
+                    <li>Bersihkan diri setelah mengalami mimpi basah</li>
+                    <li>Bagi yang belum sunat, tarik kulit penis ke atas untuk membersihkan</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- GIZI SEIMBANG -->
+        <div id="gizi" class="content-section">
+            <h2>🍎 Gizi Seimbang untuk Remaja</h2>
+            
+            <div class="info-card">
+                <h3>📚 Apa itu Gizi Seimbang?</h3>
+                <p>Gizi seimbang adalah kombinasi berbagai jenis bahan pangan yang mengandung zat gizi penting yang dibutuhkan tubuh, baik dari segi kualitas maupun kuantitasnya.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>⚠️ Masalah Gizi di Indonesia</h3>
+                <p>Indonesia menghadapi <strong>masalah gizi ganda</strong>:</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li><strong>Gizi Kurang:</strong> Pertumbuhan terhambat, daya tahan lemah, produktivitas menurun</li>
+                    <li><strong>Gizi Lebih:</strong> Berat badan berlebih, risiko diabetes, hipertensi, penyakit jantung</li>
+                </ul>
+            </div>
+
+            <div class="organ-grid">
+                <div class="organ-card">
+                    <div class="organ-icon">📊</div>
+                    <h3>Data Gizi Buruk</h3>
+                    <p><strong>Riskesdas 2018:</strong></p>
+                    <ul style="padding-left: 20px;">
+                        <li>Gizi buruk: 3,9%</li>
+                        <li>Gizi kurang: 13,8%</li>
+                    </ul>
+                </div>
+                <div class="organ-card">
+                    <div class="organ-icon">🎯</div>
+                    <h3>Pencegahan</h3>
+                    <p>Diperlukan edukasi dan pemantauan gizi sejak dini untuk mencegah masalah gizi</p>
+                </div>
+                <div class="organ-card">
+                    <div class="organ-icon">👨‍👩‍👧</div>
+                    <h3>Peran Keluarga</h3>
+                    <p>Keluarga harus mampu mengenali, mencegah, dan menanggulangi masalah gizi</p>
+                </div>
+            </div>
+
+            <div class="tips-list">
+                <h3>✅ Prinsip Gizi Seimbang</h3>
+                <ul>
+                    <li>Timbang berat badan secara rutin</li>
+                    <li>Menyusun menu makanan yang beragam</li>
+                    <li>Menggunakan garam beryodium</li>
+                    <li>Memberikan suplemen gizi sesuai kebutuhan</li>
+                    <li>Konsumsi makanan bergizi dari berbagai kelompok pangan</li>
+                    <li>Perhatikan porsi makan yang sesuai usia</li>
+                    <li>Minum air putih yang cukup (8 gelas per hari)</li>
+                    <li>Batasi konsumsi makanan tinggi gula, garam, dan lemak</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🏥 Konseling Gizi</h3>
+                <p><strong>Konseling gizi anak</strong> adalah kegiatan pelayanan gizi yang meliputi:</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>Monitoring dan evaluasi perkembangan status gizi</li>
+                    <li>Penilaian asupan, berat badan, panjang badan</li>
+                    <li>Pemeriksaan fisik klinis</li>
+                    <li>Pemberian terapi diet bertahap dan berkelanjutan</li>
+                    <li>Edukasi kepada orang tua tentang kebutuhan gizi anak</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🌟 Faktor Penyebab Gizi Kurang</h3>
+                <ul style="padding-left: 20px;">
+                    <li>Asupan makanan tidak mencukupi</li>
+                    <li>Adanya penyakit infeksi</li>
+                    <li>Kondisi sanitasi buruk</li>
+                    <li>Keterbatasan ekonomi keluarga</li>
+                    <li>Kurangnya pengetahuan ibu tentang gizi</li>
+                </ul>
+            </div>
+
+            <div class="organ-card" style="margin: 20px 0;">
+                <h3>💡 Tips untuk Remaja</h3>
+                <ul style="padding-left: 20px;">
+                    <li>Sarapan setiap hari sebelum berangkat sekolah</li>
+                    <li>Bawa bekal makanan sehat dari rumah</li>
+                    <li>Batasi jajanan tidak sehat di sekolah</li>
+                    <li>Perbanyak konsumsi sayur dan buah</li>
+                    <li>Olahraga teratur minimal 30 menit per hari</li>
+                    <li>Istirahat cukup 7-9 jam per hari</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TENTANG KAMI -->
+        <div id="tentang" class="content-section">
+            <h2>👥 Tentang Kami</h2>
+            
+            <div class="team-info">
+                <h3>🏛️ Institusi</h3>
+                <p><strong>Politeknik Yakpermas Banyumas</strong></p>
+                <p>Prodi DIII Keperawatan</p>
+                <p>Tahun Ajaran 2025/2026</p>
+            </div>
+
+            <div class="info-card">
+                <h3>👩‍🏫 Dosen Pembimbing</h3>
+                <p><strong>Khusnul Khotimah Arum, S.Tr., Keb., M.M</strong></p>
+                <p>NIK: 10410202021</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🤝 Tim Kelompok 2</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>NIM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Fadhlul Amin</td>
+                            <td>14401.24.011</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Isma Layla Safitri</td>
+                            <td>14401.24.012</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Ismi Fadhilah</td>
+                            <td>14401.24.013</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Kaila Arya Pramudita</td>
+                            <td>14401.24.014</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Kharisma Fathah Alazmi</td>
+                            <td>14401.24.015</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Kukuh Tawamun Wafa</td>
+                            <td>14401.24.016</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Lusiana Herawati</td>
+                            <td>14401.24.017</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>Melda Amalia Wafiq Nur A</td>
+                            <td>14401.24.018</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-card">
+                <h3>🎯 Visi Program</h3>
+                <p>Menjadi program inovatif dalam edukasi kesehatan reproduksi dan gizi untuk menciptakan generasi remaja yang sehat, cerdas, dan bertanggung jawab.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>🚀 Misi Program</h3>
+                <ul style="padding-left: 20px;">
+                    <li>Meningkatkan pengetahuan remaja tentang kesehatan reproduksi</li>
+                    <li>Memberikan edukasi gizi seimbang yang mudah dipahami</li>
+                    <li>Mencegah perilaku berisiko melalui konseling interaktif</li>
+                    <li>Membangun budaya hidup sehat di lingkungan sekolah</li>
+                    <li>Melibatkan orang tua dan guru dalam pendampingan</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <h3>📞 Hubungi Kami</h3>
+                <p style="margin: 15px 0;">Untuk informasi lebih lanjut tentang program ini, silakan hubungi pihak Politeknik Yakpermas Banyumas</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScw2J9qw2WNhENL4PfLLC6j2EzcInka8DIBsOCirhbK4w6qcQ/viewform?usp=header" target="_blank" class="cta-button">📝 Berikan Feedback Anda</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>Chatbot Sehat</strong></p>
+            <p>Inovasi Konseling Gizi dan Kesehatan Reproduksi untuk Remaja Sekolah</p>
+            <p style="margin-top: 10px;">© 2025 Politeknik Yakpermas Banyumas - Kelompok 2</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Dibuat dengan ❤️ untuk kesehatan remaja Indonesia</p>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
